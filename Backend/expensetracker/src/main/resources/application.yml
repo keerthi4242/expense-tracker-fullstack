@@ -1,0 +1,28 @@
+server:
+    port: 9090
+spring:
+    application:
+        name: Expense_Tracker
+    datasource:
+        driver-class-name:  com.mysql.cj.jdbc.Driver
+        url: jdbc:mysql://localhost:3306/Expense_Tracker
+        username: root
+        password: root
+    jpa: 
+        hibernate:
+         ddl-auto: update
+        generate-ddl: true
+        show-sql: true
+        
+      
+    mail:
+            host: smtp.gmail.com
+            port: 587
+            username: challakeerthi614@gmail.com
+            password: qozs lvcl pcav mfjr
+            properties:
+              mail:
+                smtp:
+                  auth: true
+                  starttls:
+                    enable: true

@@ -1,0 +1,26 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+
+}
+.head {
+    text-align: center;
+    background-color: #1eaf83;
+    margin: auto auto auto auto;
+     display: inline-block; 
+      color: white;
+      padding: 8px 24px;
+      font-size: 32px; 
+       border-radius: 10px; 
+}
+.heading-container{
+    text-align: center;
+    margin-top: 0;
+}
+.sidebarheading{
+    color: white;
+}
+.nav-link i {
+    color: white;
+}

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-2  bg-dark min-vh-100">
+                   <h5 class="sidebarheading d-flex align-items-center pt-4 gap-2 text-white">
+        <img src="https://res.cloudinary.com/do4za3b9b/image/upload/v1781678876/expensetrackericon_mxzyjo.png" alt="Logo" width="30" height="30">
+        Expense Tracker
+    </h5>
+     <ul class="nav flex-column">
+
+        <li class="nav-item mb-3 mt-3">
+            <a href="../dashboardpage/dashboard.html" class="nav-link text-white">
+                <i class="bi bi-house-door me-2 "></i>
+                Dashboard
+            </a>
+        </li>
+
+        <li class="nav-item mb-3">
+            <a href="../Addexpensespage/add_expenses.html" class="nav-link text-white">
+                <i class="bi bi-plus-circle me-2"></i>
+                Add Expense
+            </a>
+        </li>
+
+        <li class="nav-item mb-3">
+            <a href="../Addincomepage/add_income.html" class="nav-link text-white">
+                <i class="bi bi-cash-stack me-2"></i>
+                Add Income
+            </a>
+        </li>
+
+        <li class="nav-item mb-3">
+            <a href="../Transactionspage/transactions.html" class="nav-link text-white">
+                <i class="bi bi-receipt me-2"></i>
+                Transactions
+            </a>
+        </li>
+
+        <li class="nav-item mb-3">
+            <a href="../Profilepage/profile.html" class="nav-link text-white">
+                <i class="bi bi-person me-2"></i>
+                Profile
+            </a>
+        </li>
+
+        <li class="nav-item mt-4">
+            <a href="#" class="nav-link text-danger" onclick="logout()">
+                <i class="bi bi-box-arrow-right me-2"></i>
+                Logout
+            </a>
+        </li>
+
+    </ul>
+    </div>
+<div class="col-10 mt-2">
+                  <h2 class="head">PROFILE PAGE</h2>
+            <div class="row mt-4 justify-content-center gap-4">
+
+    <div class="col-md-5">
+        <div class="card shadow p-4 h-100">
+            <h3 class="text-center">My Profile</h3>
+
+            <div class="text-center mb-4 profile-container">
+                <!-- Image -->
+                 <img src="https://res.cloudinary.com/do4za3b9b/image/upload/v1747119689/samples/animals/cat.jpg"
+
+         alt="Profile Photo"
+
+         class="rounded-circle border shadow"
+
+         width="150"
+
+         height="150">
+
+          <label for="profileUpload" class="camera-icon">
+
+        <i class="bi bi-camera-fill"></i>
+
+    </label>
+
+
+
+    <!-- Hidden File Input -->
+
+    <input type="file" id="profileUpload" accept="image/*" hidden>
+            </div>
+
+            <div class="profile-details">
+                <p><strong>Name:</strong><span id="userName"></span></p>
+                <p><strong>Email:</strong><span id="userEmail"></span></p>
+                <p><strong>Phone:</strong><span id="userPhone"></span></p>
+                <p><strong>Address:</strong><span id="userAddress"></span></p>
+                <p><strong>Joined Date:</strong><span id="userJoined"></span></p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="col-md-5">
+        <div class="card shadow p-4 h-100">
+            <h3 class="text-center">Update Profile</h3>
+
+            <!-- Form Here -->
+             <div class="mb-3">
+                  <label class="form-label">Full Name</label>
+                   <input id="nameInput" type="text" class="form-control" placeholder="Full Name">
+                  </div>
+                         <div class="mb-3">
+                  <label class="form-label">Email</label>
+                   <input id="emailInput" type="email" class="form-control" placeholder="Enter Full Name">
+                  </div>
+                         <div class="mb-3">
+                  <label class="form-label">Phone Number</label>
+                   <input id="phoneInput" type="tel" class="form-control" placeholder="Enter Phone Number">
+                  </div>
+                         <div class="mb-3">
+                  <label class="form-label">Address</label>
+                    <textarea id="addressInput" class="form-control" rows="3" placeholder="Enter your address"></textarea>
+                  </div>
+                  <div class="d-flex gap-5">
+                            <button class="btn btn-primary w-100" onclick="updateProfile()">
+            <i class="bi bi-check-circle me-2"></i>
+            Update Profile
+        </button>
+        <button class="btn btn-secondary w-100" onclick="resetForm()">
+               Reset
+            </button></div>
+
+
+
+                    </div>
+
+        </div>
+    </div>
+
+</div>
+</div>
+</div>
+</body>
+<script>
+   async function loadProfile(){
+    const userId=localStorage.getItem("userId");
+    const response= await fetch(`http://localhost:9090/users/getUser/${userId}`);
+    const user=await response.json();
+    document.getElementById("userName").innerText=user.fullName;
+    document.getElementById("userEmail").innerText=user.email;
+    document.getElementById("userPhone").innerText=user.phoneNumber;
+    document.getElementById("userAddress").innerText=user.address;
+    document.getElementById("userJoined").innerText =
+    user.joinedDate ? user.joinedDate : "Not Available";
+    document.getElementById("nameInput").value = user.fullName;
+    document.getElementById("emailInput").value = user.email;
+    document.getElementById("phoneInput").value = user.phoneNumber;
+    document.getElementById("addressInput").value = user.address;
+   }
+
+async function updateProfile(){
+    try{
+     const userId = localStorage.getItem("userId");
+    const updatedUser = {
+
+    fullName:
+        document.getElementById("nameInput").value,
+
+    email:
+        document.getElementById("emailInput").value,
+
+    phoneNumber:
+        document.getElementById("phoneInput").value,
+
+    address:
+        document.getElementById("addressInput").value
+};
+const res=await fetch(
+    `http://localhost:9090/users/updateUser/${userId}`,
+    {
+        method: "PUT",
+        headers: {
+            "Content-Type":
+            "application/json"
+        },
+        body: JSON.stringify(updatedUser)
+    });
+
+        if (!res.ok) throw new Error("Update failed");
+        await loadProfile();
+        alert("Profile updated successfully!");
+
+}catch (err) {
+        console.error(err);
+        alert("Something went wrong!");
+    }
+
+
+   }
+    function resetForm() {
+    document.getElementById("nameInput").value = "";
+    document.getElementById("phoneInput").value = "";
+    document.getElementById("addressInput").value = "";
+}
+window.onload = loadProfile;
+   function logout(){
+    localStorage.removeItem("userId");
+    alert("logout successfully!");
+    window.location.href = "../loginpage/login.html";
+   }
+     document.getElementById("profileUpload").addEventListener("change",previewImage());
+     function previewImage(){
+        
+     }
+
+</script>
+</html>

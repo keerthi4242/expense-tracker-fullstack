@@ -1,0 +1,47 @@
+.head{
+    margin-left: 345px;
+    text-align: center;
+    background-color: #122a3d;
+     display: inline-block; 
+      color: white;
+      padding: 6px 24px;
+      font-size: 32px; 
+       border-radius: 10px; 
+}
+.profile-details {
+    padding-left: 100px;
+}
+.profile-container {
+    position: relative;
+    width: 150px;
+    margin: auto;
+}
+
+.profile-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #0d6efd;
+}
+
+.camera-icon {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    width: 38px;
+    height: 38px;
+    background-color: #0d6efd;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: 2px solid white;
+    font-size: 18px;
+}
+
+.camera-icon:hover {
+    background-color: #0b5ed7;
+}

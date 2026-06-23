@@ -1,0 +1,14 @@
+.head{
+    margin-left: 345px;
+    text-align: center;
+    background-color: #122a3d;
+     display: inline-block; 
+      color: white;
+      padding: 8px 24px;
+      font-size: 30px; 
+       border-radius: 10px; 
+}
+.custom-table-header th {
+    background-color: #495057;
+    color: white ;
+}
